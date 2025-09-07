@@ -1,0 +1,58 @@
+---
+title: Caching in Nextjs
+description: Hva er caching, hvordan bruker vi det og hvilket bruksområder det har.
+---
+
+# Hva er Caching?
+
+Catching er å gjøre klar data og lagre på forhånd, i en applikasjon kan caching funke ved fke.sk å laste inn en side på forhånd slik at når brukeren går inn på siden må han ikke vente på data og siden virker rask.
+
+Alt caching varier på rendering typen, i nexjts finnes det flere rendering metoder, Static Side Generation (SSG), Service Side Rendering (SSR), Incriemental Static Regeneration (ISR) & Client Side Rendering (CSR). Når data er hentet, og når siden er generet samtidig hvor lenge dataen er beholdt i cache variere alt på Rendering strategien.
+
+For å fult forstå caching i en applikasjon må du vite når, hvor & hva. Når du skal cache, hvor du skal cache og hva du skal cache.
+
+## Next.js Rendering Methods:
+
+- Statis Side Generation (SSG)
+- Server Side Rendering (SSR)
+- Inciremental Static Regeneration (ISR)
+- Client side Rendering (CSR)
+
+### Static Site Generation
+
+SSG er en prosses av hvor dine sider er generet på forhånd, altså alle sidene er pre-generated så når en bruker går på siden er den der med engang slik at brukeren ikke må vente på loading.
+
+Et eksempel på dette er en resturang som alltid har kunder som bestiller samme bakevare, som gjør at han som eier av resturangen har laget bakevarene på forhånd og kan levere de med engang de bestiller.
+
+Fordeler:
+
+- Bedre ytelse (performance)
+- Server må gjøre mindre loads
+- Vise sider med engang
+
+Ulemper:
+
+- Ikke bra for dynamisk content
+
+### Server Side Rendering
+
+Server Side Rendering (SSR) er en prosses hvor serveren generer en ny side for hvert forespørsel fra brukeren, slik at brukere alltid får det mest oppdaterte innhold.
+
+Ulemper:
+
+- Dårlig ytelse (performance)
+- Lang loading tid, spesielt under tung trafikk
+
+### Incremental Static Regeneration
+
+Er en hybrid prosses av SSR og SSG. ISR lar deg oppdatere statiske sider etter de er bygget, uten å måtte bygge hele applikasjonen på nytt, altså du generer statisk innhold først (SSG) og så etter en hvis tid erstatter du det med nytt innhold (SSR).
+
+Et eksempel: du baker et brett med kjeks en gang (Statisk genering), og du kan servere dem med en gang. Men hvis de blir gamle (etter en hvis tid), erstatter du dem med ferske kjeks i bakgrunnen, samtidig som du fortsatt servere de gamle kjkeksen til de som venter.
+
+#### Client side rendering
+
+Betyr at innholdet på en nettside blir lastet og bygd opp i nettleseren til brukeren, i stedet for å bli ferdig generert på serveren før det sendes.
+
+Et eksempel: resturangen har ikke bakt noe, men har oppskriften klar som du kan ta og lage dine egne kjeks.
+
+## React Client & Server Components Hydration
